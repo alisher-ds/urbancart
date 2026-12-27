@@ -102,30 +102,15 @@ def load_sales(conn, business_date: dt.date, batches: dict) -> None:
             cur.execute("DELETE FROM urbancart.load_audit WHERE business_date = %s", (business_date,))
 
             if sales_rows:
-                try:
-                    from psycopg2.extras import execute_values
-
-                    execute_values(
-                        cur,
-                        """
-                        INSERT INTO urbancart.sales_lines (
-                            business_date, store_id, receipt_id, line_no,
-                            sold_at, sku, qty, unit_price, discount, amount, payment
-                        ) VALUES %s
-                        """,
-                        sales_rows,
-                        page_size=1000,
-                    )
-                except ImportError:
-                    cur.executemany(
-                        """
-                        INSERT INTO urbancart.sales_lines (
-                            business_date, store_id, receipt_id, line_no,
-                            sold_at, sku, qty, unit_price, discount, amount, payment
-                        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                        """,
-                        sales_rows,
-                    )
+                cur.executemany(
+                    """
+                    INSERT INTO urbancart.sales_lines (
+                        business_date, store_id, receipt_id, line_no,
+                        sold_at, sku, qty, unit_price, discount, amount, payment
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    sales_rows,
+                )
 
             if reject_rows:
                 cur.executemany(

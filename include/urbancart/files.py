@@ -5,7 +5,7 @@ import datetime as dt
 import re
 from pathlib import Path
 
-SALES_FILE_RE = re.compile(r"^([A-Za-z0-9-]+?)(?:_v(\d+))?\.csv$", re.IGNORECASE)
+SALES_FILE_RE = re.compile(r"^([A-Za-z0-9_-]+?)(?:_v([1-9]\d*))?\.csv$", re.IGNORECASE)
 
 
 def list_sales_files(landing_dir, business_date: dt.date) -> dict[str, Path]:

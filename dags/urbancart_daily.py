@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 
 import pendulum
-from airflow.exceptions import AirflowFailException
 from airflow.providers.standard.sensors.python import PythonSensor
 from airflow.sdk import DAG, Variable, task
+from airflow.sdk.exceptions import AirflowFailException
 
 TASHKENT = pendulum.timezone("Asia/Tashkent")
 
